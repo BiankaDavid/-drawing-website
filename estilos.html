@@ -3,100 +3,254 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Estilos & Comissões | Atlas Atelier</title>
+  <title>Comissões & Estilos | Atlas Atelier</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="admstyle.css">
-
+   <link rel="stylesheet" href="comision.css">
+  
 </head>
 <body>
 
-  <!-- CABEÇALHO COM O MENU ORIGINAL -->
   <header>
     <h1>Atlas Atelier</h1>
     <nav>
       <a href="index.html">Início</a>
       <a href="galeria.html">Desenhos / Vendas</a>
-      <a href="estilos.html">Estilos</a>
+      <a href="estilos.html">Comissões / Estilos</a>
       <a href="sobre.html">Sobre Mim</a>
     </nav>
   </header>
 
-  <!-- PAINEL DE ADMINISTRAÇÃO (Aparece quando você faz login) -->
+  <!-- PAINEL DE ADMINISTRAÇÃO -->
   <div id="admin-panel">
-    <button class="btn-logout" id="btn-logout">Sair</button>
-    <h2>Gerenciar Comissões</h2>
+    <button id="btn-logout" style="float:right; background:#666; color:#fff; border:none; padding:8px 14px; cursor:pointer;">Sair</button>
+    <h2>Editar Tabela de Comissões</h2>
+    <form id="commission-admin-form">
+      <div class="admin-grid">
+        <div class="form-group">
+          <label>Status das Comissões</label>
+          <select id="adm-status">
+            <option value="COMISSÕES ABERTAS">COMISSÕES ABERTAS</option>
+            <option value="COMISSÕES FECHADAS">COMISSÕES FECHADAS</option>
+            <option value="VAGAS LIMITADAS">VAGAS LIMITADAS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Seu WhatsApp (com DDI + DDD, só números)</label>
+          <input type="text" id="adm-whatsapp" placeholder="5511999999999" required>
+        </div>
+      </div>
 
-    <!-- ALTERAR STATUS -->
-    <div class="form-group" style="background: #f9f9f9; padding: 15px; border-radius: 6px; border: 1px solid #eee;">
-      <label for="status-select">Status Atual das Encomendas:</label>
-      <div style="display: flex; gap: 10px;">
-        <select id="status-select">
-          <option value="abertas">Status: Comissões Abertas</option>
-          <option value="poucas">Status: Poucas Vagas Disponíveis</option>
-          <option value="fechadas">Status: Comissões Fechadas</option>
-        </select>
-        <button type="button" id="btn-save-status">Salvar Status</button>
+      <div class="form-group">
+        <label>Serviços Oferecidos (1 por linha)</label>
+        <textarea id="adm-services" rows="4" placeholder="Arte Digital&#10;Retratos estilizados&#10;Design de personagem"></textarea>
       </div>
-    </div>
 
-    <hr class="admin-divider">
+      <div class="admin-grid">
+        <div class="form-group">
+          <label>Preço: Cabeça (Headshot)</label>
+          <input type="text" id="adm-price-head" placeholder="R$ 60">
+        </div>
+        <div class="form-group">
+          <label>Preço: Meio Corpo (Half-Body)</label>
+          <input type="text" id="adm-price-half" placeholder="R$ 100">
+        </div>
+        <div class="form-group">
+          <label>Preço: Corpo Inteiro (Full-Body)</label>
+          <input type="text" id="adm-price-full" placeholder="R$ 150">
+        </div>
+        <div class="form-group">
+          <label>Adicional: Pintura Simples / Flat</label>
+          <input type="text" id="adm-price-paint1" placeholder="+ R$ 30">
+        </div>
+        <div class="form-group">
+          <label>Adicional: Pintura Completa / Render</label>
+          <input type="text" id="adm-price-paint2" placeholder="+ R$ 60">
+        </div>
+      </div>
 
-    <!-- ADICIONAR NOVA OPÇÃO DE COMISSÃO -->
-    <h3>Adicionar Opção de Comissão</h3>
-    <form id="add-comm-form">
-      <div class="form-group">
-        <label>Tipo de Encomenda (Ex: Rascunho, Preto e Branco Colorido)</label>
-        <input type="text" id="comm-title" placeholder="Ex: Retrato / Paisagem" required>
+      <hr style="margin: 15px 0;">
+      <h4>Imagens de Exemplo (Samples)</h4>
+      <div class="admin-grid">
+        <div class="form-group">
+          <label>Foto Exemplo: Cabeça</label>
+          <input type="file" id="adm-file-head" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label>Foto Exemplo: Meio Corpo</label>
+          <input type="file" id="adm-file-half" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label>Foto Exemplo: Corpo Inteiro</label>
+          <input type="file" id="adm-file-full" accept="image/*">
+        </div>
       </div>
-      <div class="form-group">
-        <label>Imagem de Exemplo (Da sua galeria)</label>
-        <input type="file" id="comm-file" accept="image/*" required>
-        <img id="image-preview" alt="Pré-visualização">
+
+      <hr style="margin: 15px 0;">
+      <h4>Termos</h4>
+      <div class="admin-grid">
+        <div class="form-group">
+          <label>Prazo de Entrega (Turnaround Time)</label>
+          <input type="text" id="adm-term-time" placeholder="7 a 15 dias úteis">
+        </div>
+        <div class="form-group">
+          <label>Pagamento (Payment)</label>
+          <input type="text" id="adm-term-payment" placeholder="50% no início e 50% na entrega">
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Política de Reembolso (No Refunds)</label>
+          <input type="text" id="adm-term-refund" placeholder="Sem reembolso após a aprovação do rascunho.">
+        </div>
       </div>
-      <div class="form-group">
-        <label>O que está incluído / Prazo</label>
-        <textarea id="comm-desc" rows="3" placeholder="Ex: Pintura digital completa, fundo simples. Prazo: 5 a 7 dias." required></textarea>
-      </div>
-      <div class="form-group">
-        <label>Valor Inicial</label>
-        <input type="text" id="comm-price" placeholder="A partir de R$ 80 / $20 USD" required>
-      </div>
-      <button type="submit" id="btn-submit">Publicar Opção de Comissão</button>
+
+      <button type="submit" id="btn-save-commissions" style="background:#222; color:#fff; padding:12px 20px; border:none; cursor:pointer; font-weight:bold; margin-top:10px;">Salvar Alterações</button>
     </form>
   </div>
 
-  <!-- CONTEÚDO PRINCIPAL -->
+  <!-- FICHA INTERATIVA DE COMISSÕES -->
   <div class="container">
-    
-    <!-- PARTE 1 (EM CIMA): DESCRIÇÃO DOS ESTILOS -->
-    <section class="caixa-secao">
-      <h2>Meus Estilos</h2>
-      <p>
-        Aqui você pode descrever os estilos artísticos com os quais trabalha — por exemplo: 
-        ilustração digital semirrealista, estilizado/anime, estudos em aquarela ou arte linear (lineart). 
-        Explique o foco do seu traço, as paletas de cores que costuma usar e as inspirações por trás das suas peças.
-      </p>
-    </section>
+    <div class="commission-sheet">
+      <div class="sheet-header">
+        <h2 id="view-status">COMISSÕES ABERTAS</h2>
+        <p>Encomendas de Arte Digital • Atlas Atelier</p>
+      </div>
 
-    <!-- PARTE 2 (ABAIXO): COMISSÕES E TABELA DE VALORES -->
-    <section class="caixa-secao">
-      <span class="status-badge status-abertas" id="public-status-badge">Carregando status...</span>
-      <h2>Comissões & Encomendas</h2>
-      <p>
-        Quer uma arte personalizada do seu personagem, retrato ou ideia original? 
-        Confira abaixo os formatos e valores disponíveis. Para fazer seu pedido, entre em contato enviando referências da sua ideia!
-      </p>
-      <p><strong>Como funciona:</strong> 50% no início do rascunho e 50% na entrega final em alta resolução.</p>
-    </section>
+      <div class="sheet-grid">
+        <!-- COLUNA ESQUERDA: SERVIÇOS, PREÇOS E TERMOS -->
+        <div class="sheet-col">
+          <div class="sheet-box">
+            <span class="box-title">✦ Serviços ✦</span>
+            <ul class="services-list" id="view-services">
+              <li>Arte Digital</li>
+              <li>Retratos & Personagens</li>
+              <li>Ilustração Personalizada</li>
+            </ul>
+          </div>
 
-    <h2>Opções de Comissão</h2>
-    <div class="galeria" id="commissions-list">
-      <p style="text-align:center; grid-column: 1/-1;">Carregando opções de comissão...</p>
+          <div class="sheet-box">
+            <span class="box-title">✦ Preços ✦</span>
+            <div class="pricing-row">
+              <span>Cabeça (Headshot)</span>
+              <strong id="view-price-head">R$ 60</strong>
+            </div>
+            <div class="pricing-row">
+              <span>Meio Corpo</span>
+              <strong id="view-price-half">R$ 100</strong>
+            </div>
+            <div class="pricing-row">
+              <span>Corpo Inteiro</span>
+              <strong id="view-price-full">R$ 150</strong>
+            </div>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-row">
+              <span>Pintura Simples</span>
+              <strong id="view-price-paint1">+ R$ 30</strong>
+            </div>
+            <div class="pricing-row">
+              <span>Pintura Completa</span>
+              <strong id="view-price-paint2">+ R$ 60</strong>
+            </div>
+          </div>
+
+          <div class="sheet-box">
+            <span class="box-title">✦ Termos ✦</span>
+            <div class="term-item">
+              <strong>Prazo de Entrega</strong>
+              <span id="view-term-time">7 a 15 dias úteis</span>
+            </div>
+            <div class="term-item">
+              <strong>Pagamento</strong>
+              <span id="view-term-payment">50% antecipado e 50% na entrega</span>
+            </div>
+            <div class="term-item">
+              <strong>Reembolso</strong>
+              <span id="view-term-refund">Sem reembolso após aprovação do esboço</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: SAMPLES, PALETA E WHATSAPP -->
+        <div class="sheet-col">
+          <div class="sheet-box">
+            <span class="box-title">✦ Escolha o Modelo ✦</span>
+            <div class="samples-grid">
+              <div class="sample-card" data-model="Cabeça (Headshot)">
+                <img id="view-img-head" src="https://via.placeholder.com/300x350?text=Cabeca" alt="Cabeça">
+                <span class="sample-label">Cabeça</span>
+              </div>
+              <div class="sample-card" data-model="Meio Corpo (Half-Body)">
+                <img id="view-img-half" src="https://via.placeholder.com/300x350?text=Meio+Corpo" alt="Meio Corpo">
+                <span class="sample-label">Meio Corpo</span>
+              </div>
+              <div class="sample-card" data-model="Corpo Inteiro (Full-Body)">
+                <img id="view-img-full" src="https://via.placeholder.com/300x350?text=Corpo+Inteiro" alt="Corpo Inteiro">
+                <span class="sample-label">Corpo Inteiro</span>
+              </div>
+            </div>
+            <div class="selection-hint" id="selection-feedback">
+              Clique em um dos modelos acima para selecionar (Cabeça, Meio Corpo ou Corpo Inteiro).
+            </div>
+          </div>
+
+          <div class="sheet-box">
+            <span class="box-title">✦ Paleta de Cores (Opcional) ✦</span>
+            <div class="palette-header" id="toggle-palette">
+              <h3>Deseja pintura? Personalize sua paleta aqui</h3>
+              <span id="palette-arrow">▼</span>
+            </div>
+
+            <div class="palette-content" id="palette-body" style="display: none;">
+              <p style="font-size: 0.85rem; color: #555; margin-top: 0;">
+                Escolha até 4 cores principais ou descreva o estilo de cor desejado (não obrigatório):
+              </p>
+              <div class="color-pickers">
+                <div class="color-item">
+                  <input type="color" id="color-1" value="#e8c5b0">
+                  <span>Cor 1</span>
+                </div>
+                <div class="color-item">
+                  <input type="color" id="color-2" value="#4a6fa5">
+                  <span>Cor 2</span>
+                </div>
+                <div class="color-item">
+                  <input type="color" id="color-3" value="#d96b6b">
+                  <span>Cor 3</span>
+                </div>
+                <div class="color-item">
+                  <input type="color" id="color-4" value="#2b2d42">
+                  <span>Cor 4</span>
+                </div>
+                <label style="font-size: 0.85rem; margin-left: 10px; cursor: pointer;">
+                  <input type="checkbox" id="include-colors"> Incluir estas cores no pedido
+                </label>
+              </div>
+              <input type="text" id="palette-notes" class="palette-text" placeholder="Ex: Tons pastéis, clima noturno...">
+            </div>
+          </div>
+
+          <div class="sheet-box">
+            <span class="box-title">✦ Como Pedir ✦</span>
+            <div class="order-box-inner">
+              <div style="font-size: 0.9rem; line-height: 1.6;">
+                <strong>Ao entrar em contato, tenha em mãos:</strong>
+                <ul style="margin: 6px 0 0 18px; padding: 0;">
+                  <li>Referências visuais do personagem ou ideia;</li>
+                  <li>Pose ou expressão desejada;</li>
+                  <li>Se deseja pintura simples, completa ou apenas traço.</li>
+                </ul>
+              </div>
+              <button type="button" class="btn-whatsapp-order" id="btn-send-whatsapp">
+                Enviar Pedido no WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-
   </div>
 
-  <!-- RODAPÉ -->
   <footer>
     <p>&copy; 2026 Atlas Atelier. Todos os direitos reservados.</p>
     <button class="toggle-login" id="show-login-btn">Área do Artista</button>
@@ -109,16 +263,16 @@
         <div class="form-group">
           <input type="password" id="admin-password" placeholder="Senha" required>
         </div>
-        <button type="submit" style="width:100%;">Entrar</button>
+        <button type="submit" style="width:100%; background:#333; color:#fff; border:none; padding:8px; cursor:pointer;">Entrar</button>
       </form>
     </div>
   </footer>
 
-  <!-- SCRIPT DO FIREBASE -->
+  <!-- SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBDLijY4RRRcFE5ot5hHk-e_VVrMgCwoSE",
@@ -133,89 +287,153 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    const listEl = document.getElementById('commissions-list');
+    let selectedModel = "";
+    let currentData = {
+      status: "COMISSÕES ABERTAS",
+      whatsapp: "5511999999999",
+      services: "Arte Digital\nRetratos estilizados\nDesign de personagem",
+      priceHead: "R$ 60",
+      priceHalf: "R$ 100",
+      priceFull: "R$ 150",
+      pricePaint1: "+ R$ 30",
+      pricePaint2: "+ R$ 60",
+      imgHead: "https://via.placeholder.com/300x350?text=Cabeca",
+      imgHalf: "https://via.placeholder.com/300x350?text=Meio+Corpo",
+      imgFull: "https://via.placeholder.com/300x350?text=Corpo+Inteiro",
+      termTime: "7 a 15 dias úteis",
+      termPayment: "50% no início e 50% na entrega",
+      termRefund: "Sem reembolso após aprovação do rascunho."
+    };
+
+    const sampleCards = document.querySelectorAll('.sample-card');
+    const feedbackEl = document.getElementById('selection-feedback');
+
+    sampleCards.forEach(card => {
+      card.addEventListener('click', () => {
+        sampleCards.forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedModel = card.getAttribute('data-model');
+        feedbackEl.innerHTML = `Modelo selecionado: <strong>${selectedModel}</strong>`;
+      });
+    });
+
+    const togglePalette = document.getElementById('toggle-palette');
+    const paletteBody = document.getElementById('palette-body');
+    const paletteArrow = document.getElementById('palette-arrow');
+
+    togglePalette.addEventListener('click', () => {
+      const isHidden = paletteBody.style.display === 'none';
+      paletteBody.style.display = isHidden ? 'block' : 'none';
+      paletteArrow.textContent = isHidden ? '▲' : '▼';
+    });
+
+    document.getElementById('btn-send-whatsapp').addEventListener('click', () => {
+      const modelText = selectedModel ? selectedModel : "Ainda não escolhi o corte";
+      let paletteText = "Sem paleta definida";
+      const includeColors = document.getElementById('include-colors').checked;
+      const notes = document.getElementById('palette-notes').value.trim();
+
+      if (includeColors || notes) {
+        const parts = [];
+        if (includeColors) {
+          const c1 = document.getElementById('color-1').value;
+          const c2 = document.getElementById('color-2').value;
+          const c3 = document.getElementById('color-3').value;
+          const c4 = document.getElementById('color-4').value;
+          parts.push(`Cores: ${c1}, ${c2}, ${c3}, ${c4}`);
+        }
+        if (notes) {
+          parts.push(`Obs: ${notes}`);
+        }
+        paletteText = parts.join(" | ");
+      }
+
+      const mensagem = `Olá! Gostaria de encomendar uma arte no *Atlas Atelier*.\n\n` +
+                       `• *Modelo escolhido:* ${modelText}\n` +
+                       `• *Paleta / Pintura:* ${paletteText}\n\n` +
+                       `Podemos conversar sobre os detalhes?`;
+
+      const cleanPhone = (currentData.whatsapp || "5511999999999").replace(/\D/g, '');
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    });
+
+    function compressImageFile(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve(null);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const MAX_WIDTH = 600;
+            const scale = MAX_WIDTH / img.width;
+            canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
+            canvas.height = img.width > MAX_WIDTH ? img.height * scale : img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadCommissionSettings() {
+      try {
+        const docRef = doc(db, "configuracoes", "comissoes");
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          currentData = { ...currentData, ...docSnap.data() };
+        }
+      } catch (err) {
+        console.error("Erro ao carregar configurações:", err);
+      }
+      renderCommissionSheet();
+    }
+
+    function renderCommissionSheet() {
+      document.getElementById('view-status').textContent = currentData.status;
+      
+      const servicesUl = document.getElementById('view-services');
+      servicesUl.innerHTML = '';
+      currentData.services.split('\n').filter(s => s.trim() !== '').forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item.trim();
+        servicesUl.appendChild(li);
+      });
+
+      document.getElementById('view-price-head').textContent = currentData.priceHead;
+      document.getElementById('view-price-half').textContent = currentData.priceHalf;
+      document.getElementById('view-price-full').textContent = currentData.priceFull;
+      document.getElementById('view-price-paint1').textContent = currentData.pricePaint1;
+      document.getElementById('view-price-paint2').textContent = currentData.pricePaint2;
+
+      document.getElementById('view-img-head').src = currentData.imgHead;
+      document.getElementById('view-img-half').src = currentData.imgHalf;
+      document.getElementById('view-img-full').src = currentData.imgFull;
+
+      document.getElementById('view-term-time').textContent = currentData.termTime;
+      document.getElementById('view-term-payment').textContent = currentData.termPayment;
+      document.getElementById('view-term-refund').textContent = currentData.termRefund;
+
+      document.getElementById('adm-status').value = currentData.status;
+      document.getElementById('adm-whatsapp').value = currentData.whatsapp;
+      document.getElementById('adm-services').value = currentData.services;
+      document.getElementById('adm-price-head').value = currentData.priceHead;
+      document.getElementById('adm-price-half').value = currentData.priceHalf;
+      document.getElementById('adm-price-full').value = currentData.priceFull;
+      document.getElementById('adm-price-paint1').value = currentData.pricePaint1;
+      document.getElementById('adm-price-paint2').value = currentData.pricePaint2;
+      document.getElementById('adm-term-time').value = currentData.termTime;
+      document.getElementById('adm-term-payment').value = currentData.termPayment;
+      document.getElementById('adm-term-refund').value = currentData.termRefund;
+    }
+
     const adminPanel = document.getElementById('admin-panel');
     const loginBox = document.getElementById('login-box');
     const showLoginBtn = document.getElementById('show-login-btn');
-    const fileInput = document.getElementById('comm-file');
-    const imagePreview = document.getElementById('image-preview');
-    const statusBadge = document.getElementById('public-status-badge');
-    const statusSelect = document.getElementById('status-select');
-    
-    let isAdmin = false;
-    let compressedBase64Image = "";
-
-    const statusConfig = {
-      abertas: { text: "Status: Comissões Abertas", className: "status-abertas" },
-      poucas: { text: "Status: Poucas Vagas Disponíveis", className: "status-poucas" },
-      fechadas: { text: "Status: Comissões Fechadas", className: "status-fechadas" }
-    };
-
-    async function loadCommissionStatus() {
-      try {
-        const statusDoc = await getDoc(doc(db, "config", "comissoes"));
-        let currentStatus = "abertas";
-        
-        if (statusDoc.exists() && statusDoc.data().status) {
-          currentStatus = statusDoc.data().status;
-        }
-
-        applyStatusUI(currentStatus);
-        statusSelect.value = currentStatus;
-      } catch (error) {
-        applyStatusUI("abertas");
-      }
-    }
-
-    function applyStatusUI(statusKey) {
-      const config = statusConfig[statusKey] || statusConfig.abertas;
-      statusBadge.textContent = config.text;
-      statusBadge.className = `status-badge ${config.className}`;
-    }
-
-    document.getElementById('btn-save-status').addEventListener('click', async () => {
-      const selected = statusSelect.value;
-      const btn = document.getElementById('btn-save-status');
-      btn.disabled = true;
-      btn.textContent = "Salvando...";
-
-      try {
-        await setDoc(doc(db, "config", "comissoes"), { status: selected });
-        applyStatusUI(selected);
-        alert("Status atualizado com sucesso!");
-      } catch (error) {
-        alert("Erro ao atualizar status: " + error.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Salvar Status";
-      }
-    });
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 800;
-          const scaleSize = MAX_WIDTH / img.width;
-          canvas.width = img.width > MAX_WIDTH ? MAX_WIDTH : img.width;
-          canvas.height = img.width > MAX_WIDTH ? img.height * scaleSize : img.height;
-
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          compressedBase64Image = canvas.toDataURL('image/jpeg', 0.75);
-          imagePreview.src = compressedBase64Image;
-          imagePreview.style.display = 'block';
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
 
     showLoginBtn.addEventListener('click', () => {
       loginBox.style.display = loginBox.style.display === 'block' ? 'none' : 'block';
@@ -227,7 +445,7 @@
         await signInWithEmailAndPassword(auth, document.getElementById('admin-email').value, document.getElementById('admin-password').value);
         loginBox.style.display = 'none';
       } catch (error) {
-        alert("Erro ao entrar: Verifique seus dados.");
+        alert("Erro ao entrar: Verifique e-mail e senha.");
       }
     });
 
@@ -235,94 +453,54 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        isAdmin = true;
         adminPanel.style.display = 'block';
         showLoginBtn.style.display = 'none';
       } else {
-        isAdmin = false;
         adminPanel.style.display = 'none';
         showLoginBtn.style.display = 'inline';
       }
-      loadCommissionStatus();
-      loadCommissions();
+      loadCommissionSettings();
     });
 
-    document.getElementById('add-comm-form').addEventListener('submit', async (e) => {
+    document.getElementById('commission-admin-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!compressedBase64Image) {
-        alert("Por favor, selecione uma imagem de exemplo.");
-        return;
-      }
-
-      const btnSubmit = document.getElementById('btn-submit');
-      btnSubmit.disabled = true;
-      btnSubmit.textContent = "Publicando...";
+      const btn = document.getElementById('btn-save-commissions');
+      btn.disabled = true;
+      btn.textContent = "Salvando...";
 
       try {
-        await addDoc(collection(db, "comissoes"), {
-          title: document.getElementById('comm-title').value,
-          imageUrl: compressedBase64Image,
-          description: document.getElementById('comm-desc').value,
-          price: document.getElementById('comm-price').value,
-          createdAt: serverTimestamp()
-        });
-        
-        document.getElementById('add-comm-form').reset();
-        imagePreview.style.display = 'none';
-        compressedBase64Image = "";
-        loadCommissions();
-        alert("Opção de comissão publicada!");
+        const newHeadImg = await compressImageFile(document.getElementById('adm-file-head').files[0]);
+        const newHalfImg = await compressImageFile(document.getElementById('adm-file-half').files[0]);
+        const newFullImg = await compressImageFile(document.getElementById('adm-file-full').files[0]);
+
+        const updatedData = {
+          status: document.getElementById('adm-status').value,
+          whatsapp: document.getElementById('adm-whatsapp').value,
+          services: document.getElementById('adm-services').value,
+          priceHead: document.getElementById('adm-price-head').value,
+          priceHalf: document.getElementById('adm-price-half').value,
+          priceFull: document.getElementById('adm-price-full').value,
+          pricePaint1: document.getElementById('adm-price-paint1').value,
+          pricePaint2: document.getElementById('adm-price-paint2').value,
+          imgHead: newHeadImg || currentData.imgHead,
+          imgHalf: newHalfImg || currentData.imgHalf,
+          imgFull: newFullImg || currentData.imgFull,
+          termTime: document.getElementById('adm-term-time').value,
+          termPayment: document.getElementById('adm-term-payment').value,
+          termRefund: document.getElementById('adm-term-refund').value
+        };
+
+        await setDoc(doc(db, "configuracoes", "comissoes"), updatedData);
+        currentData = updatedData;
+        renderCommissionSheet();
+        alert("Tabela de comissões atualizada com sucesso!");
       } catch (error) {
-        alert("Erro ao publicar: " + error.message);
+        alert("Erro ao salvar: " + error.message);
       } finally {
-        btnSubmit.disabled = false;
-        btnSubmit.textContent = "Publicar Opção de Comissão";
+        btn.disabled = false;
+        btn.textContent = "Salvar Alterações";
       }
     });
-
-    async function loadCommissions() {
-      listEl.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">Carregando...</p>';
-      try {
-        const querySnapshot = await getDocs(collection(db, "comissoes"));
-
-        if (querySnapshot.empty) {
-          listEl.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">Nenhuma opção de comissão cadastrada ainda.</p>';
-          return;
-        }
-
-        listEl.innerHTML = '';
-        querySnapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          const card = document.createElement('div');
-          card.className = 'card-desenho';
-          card.innerHTML = `
-            <div>
-              <img src="${data.imageUrl || 'https://via.placeholder.com/300'}" alt="${data.title || 'Comissão'}">
-              <div style="padding: 15px;">
-                <h3 style="margin: 0 0 10px 0;">${data.title || 'Estilo'}</h3>
-                <p style="margin: 0 0 10px 0; color: #555;">${data.description || ''}</p>
-                <p style="margin: 0; font-weight: bold; color: #222;">${data.price || ''}</p>
-              </div>
-            </div>
-            ${isAdmin ? `<div style="padding: 0 15px 15px;"><button class="btn-danger" data-id="${docSnap.id}">Excluir Opção</button></div>` : ''}
-          `;
-          listEl.appendChild(card);
-        });
-
-        if (isAdmin) {
-          document.querySelectorAll('.btn-danger').forEach(btn => {
-            btn.addEventListener('click', async (e) => {
-              if (confirm("Deseja excluir esta opção de comissão?")) {
-                await deleteDoc(doc(db, "comissoes", e.target.getAttribute('data-id')));
-                loadCommissions();
-              }
-            });
-          });
-        }
-      } catch (error) {
-        listEl.innerHTML = `<p style="text-align:center; grid-column: 1/-1; color: red;">Erro ao carregar: ${error.message}</p>`;
-      }
-    }
   </script>
 </body>
 </html>
