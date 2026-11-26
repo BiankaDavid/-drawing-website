@@ -25,9 +25,10 @@ nav a {
   margin: 0 auto;
 }
 
+/* Delimita para exatamente 3 colunas de tamanho fixo, mesmo com 1 só imagem */
 .galeria {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   margin-top: 20px;
 }
@@ -41,8 +42,16 @@ nav a {
   padding-bottom: 15px;
 }
 
+/* Ajusta o tamanho da imagem dentro do cartão */
 .card-desenho img {
   width: 100%;
-  height: 200px;
-  object-fit: cover;
+  height: 280px; /* Aumente ou diminua este valor para mudar a altura */
+  object-fit: cover; /* Use 'contain' se não quiser cortar nenhuma borda do desenho */
+}
+
+/* Ajuste automático para telas de celular (1 coluna para não ficar apertado) */
+@media (max-width: 768px) {
+  .galeria {
+    grid-template-columns: 1fr;
+  }
 }
