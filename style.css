@@ -93,3 +93,47 @@ button:hover, .btn-comprar:hover, #btn-submit:hover {
     grid-template-columns: 1fr;
   }
 }
+/* Estilo para zoom e botão de contato */
+    .modal-imagem {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(144, 0, 34, 0.547);
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+    .modal-imagem img {
+      max-width: 90%;
+      max-height: 90vh;
+      border-radius: 6px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+      object-fit: contain;
+    }
+    .card-desenho img {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .card-desenho img:hover {
+      opacity: 0.9;
+    }
+    /* Estilo do botão de compra/contato na obra */
+    .btn-comprar {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 8px 15px;
+      background-color: #D97352;
+      color: #6850AD;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .btn-comprar:hover {
+      background-color: #D97352;
+    }

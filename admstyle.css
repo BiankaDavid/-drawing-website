@@ -2,14 +2,14 @@
     #admin-panel {
       display: none;
       max-width: 600px;
-      margin: 20px auto;
+      margin: 10px auto;
       padding: 20px;
-      background: #fff;
-      border: 1px solid #ddd;
-      border-radius: 8px;
+      background: #6850AD;
+      border: 1px solid #7c5289;
+      border-radius: 1px;
     }
     .form-group {
-      margin-bottom: 15px;
+      margin-bottom: 5px;
     }
     .form-group label {
       display: block;
@@ -21,21 +21,21 @@
       width: 100%;
       padding: 8px;
       box-sizing: border-box;
-      border: 1px solid #ccc;
+      border: 1px solid #FAB940;
       border-radius: 4px;
-      background: #fff;
+      background: #D97352;
     }
     #image-preview {
       max-width: 100%;
-      max-height: 200px;
+      max-height: 300px;
       margin-top: 10px;
       display: none;
-      border-radius: 4px;
-      border: 1px solid #ddd;
+      border-radius: 10px;
+      border: 5px solid #D97352;
     }
     button {
-      background: #585858;
-      color: #fff;
+      background: #6B0733;
+      color: #6B0733;
       border: none;
       padding: 10px 15px;
       border-radius: 4px;
@@ -46,17 +46,17 @@
       opacity: 0.85;
     }
     .btn-danger {
-      background: #c0392b;
+      background: #FAB940;
       margin-top: 10px;
       width: 100%;
     }
     .btn-logout {
-      background: #666;
+      background: #FAB940;
       float: right;
     }
     .caixa-secao {
-      background: #fff;
-      border: 1px solid #ddd;
+      background: #6B0733;
+      border: 1px solid #6850AD;
       border-radius: 8px;
       padding: 20px;
       margin-bottom: 25px;
@@ -64,23 +64,23 @@
     .status-badge {
       display: inline-block;
       background: #27ae60;
-      color: #fff;
+      color: #D97352;
       padding: 5px 12px;
       border-radius: 4px;
       font-size: 0.9rem;
       font-weight: bold;
       margin-bottom: 10px;
     }
-    .status-abertas { background-color: #27ae60; }
-    .status-poucas { background-color: #f39c12; }
-    .status-fechadas { background-color: #c0392b; }
+    .status-abertas { background-color: #FAB940; }
+    .status-poucas { background-color: #6850AD; }
+    .status-fechadas { background-color: #6B0733; }
 
     footer {
       text-align: center;
       padding: 40px 20px;
       margin-top: 50px;
-      border-top: 1px solid #ddd;
-      color: #666;
+      border-top: 1px solid #FAB940;
+      color: FAB940;
       font-size: 0.9rem;
     }
     #login-box {
@@ -91,7 +91,7 @@
     }
     .toggle-login {
       background: none;
-      color: #666;
+      color: FAB940;
       text-decoration: underline;
       padding: 0;
       font-size: 0.85rem;
@@ -100,6 +100,6 @@
     }
     .admin-divider {
       border: 0;
-      border-top: 1px solid #eee;
+      border-top: 1px solid #FAB940;
       margin: 20px 0;
     }

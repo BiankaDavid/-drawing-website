@@ -27,7 +27,7 @@
     <h2>Gerenciar Comissões</h2>
 
     <!-- ALTERAR STATUS -->
-    <div class="form-group" style="background: #f9f9f9; padding: 15px; border-radius: 6px; border: 1px solid #eee;">
+    <div class="form-group" style="background: #6B0733; padding: 15px; border-radius: 6px; border: 1px solid #FAB940;">
       <label for="status-select">Status Atual das Encomendas:</label>
       <div style="display: flex; gap: 10px;">
         <select id="status-select">
@@ -299,9 +299,9 @@
             <div>
               <img src="${data.imageUrl || 'https://via.placeholder.com/300'}" alt="${data.title || 'Comissão'}">
               <div style="padding: 15px;">
-                <h3 style="margin: 0 0 10px 0;">${data.title || 'Estilo'}</h3>
-                <p style="margin: 0 0 10px 0; color: #555;">${data.description || ''}</p>
-                <p style="margin: 0; font-weight: bold; color: #222;">${data.price || ''}</p>
+                <h3 style="margin: 0 0 10px 0; color: #FAB940 ">${data.title || 'Estilo'}</h3>
+                <p style="margin: 0 0 10px 0; bold; color: #6850AD;">${data.description || ''}</p>
+                <p style="margin: 0; font-weight: bold; color: #FAB940;">${data.price || ''}</p>
               </div>
             </div>
             ${isAdmin ? `<div style="padding: 0 15px 15px;"><button class="btn-danger" data-id="${docSnap.id}">Excluir Opção</button></div>` : ''}
