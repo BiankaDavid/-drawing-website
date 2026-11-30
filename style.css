@@ -1,139 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap');
+
 :root {
-  --bg-primary: #2D1036;        
-  --bg-card: #6B0733;           
-  --bg-box-inner: #D97352;      
-  --text-main: #D97352;      
-  --text-light: #FAB940;    
-  --accent-color: #FAB940;    
+  --bg-primary: #140B1E;        /* Fundo roxo-noite profundo */
+  --bg-card: #231333;           /* Fundo dos cartões e seções */
+  --bg-box-inner: #2E1942;      /* Caixas internas */
+  --text-main: #F5F2EB;         /* Branco marfim suave para leitura */
+  --text-muted: #C4B8D4;        /* Lavanda claro para descrições */
+  --accent-color: #F4C44E;      /* Dourado celestial */
+  --accent-crimson: #D93848;    /* Carmesim dramático das artes */
 }
-/* Tipo de letra */
+
+/* Base da página */
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-light);
-  font-family: 'Segoe ui', serif, Geneva, Vernada, sans-serif;
-  margin: 10;
-  padding: 10;
+  background: radial-gradient(circle at top, #241236 0%, var(--bg-primary) 100%);
+  color: var(--text-main);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
 }
-/* Configuração texto principal */
+
+/* Cabeçalho */
 header {
-  background-color: #2D1036;
-  color: var(--text-light);
-  padding: 20px;
+  background-color: rgba(20, 11, 30, 0.9);
+  color: var(--accent-color);
+  padding: 25px 20px;
   text-align: center;
-  border-bottom: 2x solid var(--bg-card);
+  border-bottom: 1px solid rgba(244, 196, 78, 0.35);
 }
-/* cabeçalho */
+
+header h1 {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px rgba(244, 196, 78, 0.4);
+  margin-top: 0;
+}
+
 header nav a {
-  color: #D97352;
+  color: var(--text-main);
   text-decoration: none;
-  margin: 0 25px;
-  font-weight: 700;
-  transition: color 0.3s;
+  margin: 0 20px;
+  font-weight: 600;
+  transition: color 0.3s, text-shadow 0.3s;
 }
-/* Animação */
+
 header nav a:hover {
   color: var(--accent-color);
+  text-shadow: 0 0 8px rgba(244, 196, 78, 0.5);
   text-decoration: underline;
   text-decoration-style: dotted;
 }
-/* Estilo para caixas e cartões*/
-.caixa-secao, .commission-sheet, .card-desenho {
+
+/* Caixas e seções principais */
+.caixa-secao, .commission-sheet {
   background-color: var(--bg-card);
   color: var(--text-main);
-  border-radius: 120px;
-  padding: 20px;
-  margin-bottom: 5px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(244, 196, 78, 0.3);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 1200px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
 }
-/* Botões e mudar cursor ao passar por algo clicavel */
+
+/* Botões principais */
 button, .btn-comprar, #btn-submit, #btn-save-status, #btn-save-commissions {
   background-color: var(--accent-color);
-  color: #d52d60;
+  color: #140B1E;
   border: none;
   padding: 10px 18px;
   border-radius: 6px;
   cursor: pointer;
-  font-weight: bold;
-  transition: opacity 0.2s;
+  font-weight: 700;
+  transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
-/* Opacidade do botão ao passar o mouse */
+
 button:hover, .btn-comprar:hover, #btn-submit:hover {
-  opacity: 0.8;
+  background-color: #FFD97D;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 196, 78, 0.35);
 }
-/* 3 colunas espaçamento adequado */
+
+/* Grade de 3 colunas da galeria */
 .galeria {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
-  width: 97%;
+  width: 95%;
   max-width: 1200px;
-  margin: 0 auto;
+  margin: 25px auto;
   box-sizing: border-box;
 }
-/* Espaço da coluna sem esticar */
+
+/* Cartões individuais das obras */
 .galeria > div, .card-desenho {
   background-color: var(--bg-card);
-  border-radius: 20px;
+  color: var(--text-main);
+  border: 1px solid rgba(244, 196, 78, 0.35);
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 15px rgba(104, 0, 115, 0.695);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
-/* 3 colunas */
+
+.galeria > div:hover, .card-desenho:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-color);
+  box-shadow: 0 10px 28px rgba(244, 196, 78, 0.2);
+}
+
 .galeria img, .card-desenho img {
   width: 100%;
-  height: 200px;
+  height: 220px;
   object-fit: cover;
   display: block;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(244, 196, 78, 0.2);
+  transition: opacity 0.2s;
 }
-/* testando responsividade para celular */
+
+.card-desenho img:hover {
+  opacity: 0.92;
+}
+
+/* Botão de compra/contato dentro do card */
+.btn-comprar {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 9px 16px;
+  background-color: var(--accent-crimson);
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.btn-comprar:hover {
+  background-color: #F04858;
+  color: #FFFFFF;
+}
+
+/* Responsividade para celular */
 @media (max-width: 768px) {
   .galeria {
     grid-template-columns: 1fr;
   }
 }
-/* Estilo para zoom e botão de contato */
-    .modal-imagem {
-      display: none;
-      position: fixed;
-      z-index: 999;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(144, 0, 34, 0.547);
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
-    .modal-imagem img {
-      max-width: 90%;
-      max-height: 90vh;
-      border-radius: 6px;
-      box-shadow: 0 5px 25px rgba(0,0,0,0.5);
-      object-fit: contain;
-    }
-    .card-desenho img {
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-    .card-desenho img:hover {
-      opacity: 0.9;
-    }
-    /* Estilo do botão de compra/contato na obra */
-    .btn-comprar {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 8px 15px;
-      background-color: #D97352;
-      color: #6850AD;
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: bold;
-      font-size: 0.9rem;
-      transition: background 0.2s;
-    }
-    .btn-comprar:hover {
-      background-color: #D97352;
-    }
+
+/* Modal de ampliação (Zoom) */
+.modal-imagem {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(12, 6, 20, 0.88);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.modal-imagem img {
+  max-width: 90%;
+  max-height: 90vh;
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
