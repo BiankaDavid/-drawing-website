@@ -1,5 +1,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap');
 
+/* Remove margens padrão do navegador */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Afasta o conteúdo principal das bordas e centraliza em telas grandes */
+.container {
+  max-width: 1100px; /* Limita a largura em monitores grandes */
+  margin: 0 auto;    /* Centraliza o bloco na tela */
+  padding: 20px;     /* Cria uma margem interna de 20px nas laterais, topo e base */
+}
+
+
 :root {
   --bg-primary: #140B1E;        /* Fundo roxo-noite profundo */
   --bg-card: #231333;           /* Fundo dos cartões e seções */
